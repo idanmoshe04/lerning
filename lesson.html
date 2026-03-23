@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>למידה משמעותית – יחידת לימוד</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #F8F4EE;
+      --surface:   #FFFFFF;
+      --green:     #DA2F43;
+      --green-lt:  #FDEAEC;
+      --green-md:  #F5B0B8;
+      --amber:     #EFA31C;
+      --amber-lt:  #FDF4DC;
+      --coral:     #D95E38;
+      --coral-lt:  #FDEEE9;
+      --text:      #1A2419;
+      --muted:     #5C6D62;
+      --border:    #E2DDD6;
+      --shadow:    0 2px 20px rgba(0,0,0,.07);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,.1);
+      --r:         18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ── TYPOGRAPHY ─────────────────────────────── */
+    h1,h2,h3 { font-family: 'Secular One', sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2rem,4.5vw,3.2rem); }
+    h2 { font-size: clamp(1.4rem,2.5vw,1.9rem); }
+    h3 { font-size: 1.1rem; }
+    p  { line-height: 1.75; color: var(--muted); }
+
+    /* ── LAYOUT ──────────────────────────────────── */
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 72px 0; }
+
+    /* ── PROGRESS BAR (sticky top) ───────────────── */
+    .progress-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .progress-inner {
+      max-width: 860px; margin: 0 auto;
+      display: flex; align-items: center; gap: 0;
+    }
+    .step {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .78rem; font-weight: 500;
+      color: #B0B8B2;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .step.done  { color: var(--green); }
+    .step.active{ color: var(--text); }
+    .step-circle {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 2px solid #D0D8D2;
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 700;
+      transition: all .3s;
+      flex-shrink: 0;
+    }
+    .step.done   .step-circle { background: var(--green); border-color: var(--green); color: white; }
+    .step.active .step-circle { border-color: var(--green); color: var(--green); }
+    .step-line { flex: 1; height: 2px; background: #E0DDD7; margin: 0 6px; }
+    .step-line.done { background: var(--green); }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #FDEAEC 0%, #FDF9F2 60%, #FFF5EC 100%);
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 16px;
+      background: var(--green-lt);
+      color: var(--green);
+      border-radius: 100px;
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: .05em;
+      margin-bottom: 22px;
+    }
+    .hero h1 { margin-bottom: 16px; color: var(--text); }
+    .hero p   { max-width: 520px; margin: 0 auto 40px; font-size: 1.05rem; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px;
+      background: var(--green);
+      color: white;
+      border-radius: 100px;
+      font-family: 'Heebo', sans-serif;
+      font-size: .95rem; font-weight: 700;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(218,47,67,.25);
+    }
+    .hero-cta:hover { background: #B8182E; transform: translateY(-1px); box-shadow: 0 6px 22px rgba(218,47,67,.3); }
+
+    /* Journey preview */
+    .journey-preview {
+      display: flex; justify-content: center; gap: 12px;
+      margin-top: 48px; flex-wrap: wrap;
+    }
+    .jp-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .84rem; font-weight: 500;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+    .jp-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ── SECTION HEADER ──────────────────────────── */
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+    .label-green  { background: var(--green-lt);  color: var(--green); }
+    .label-amber  { background: var(--amber-lt);  color: #A0700A; }
+    .label-coral  { background: var(--coral-lt);  color: var(--coral); }
+
+    /* ── INTRO BOX ───────────────────────────────── */
+    .intro-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    @media(max-width:680px){ .intro-box{ grid-template-columns:1fr; } }
+    .intro-box h2 { margin-bottom: 12px; }
+    .intro-highlight {
+      background: var(--green-lt);
+      border-right: 3px solid var(--green);
+      border-radius: 4px 12px 12px 4px;
+      padding: 16px 18px;
+      font-size: .9rem; font-weight: 500; color: var(--green);
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .intro-facts { display: flex; flex-direction: column; gap: 14px; }
+    .fact-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-size: .88rem; line-height: 1.6;
+    }
+    .fact-icon {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .fact-icon.green { background: var(--green-lt); }
+    .fact-icon.amber { background: var(--amber-lt); }
+    .fact-icon.coral { background: var(--coral-lt); }
+    .fact-title { font-weight: 700; margin-bottom: 3px; color: var(--text); }
+    .fact-desc  { color: var(--muted); }
+
+    /* ── DIVIDER ─────────────────────────────────── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── VIDEO SECTION ───────────────────────────── */
+    .videos-stack { display: flex; flex-direction: column; gap: 32px; }
+
+    .video-unit {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* theory primer above video */
+    .video-primer {
+      padding: 18px 28px;
+      background: var(--green-lt);
+      border-bottom: 1px solid var(--green-md);
+      display: flex; align-items: center; gap: 10px;
+      font-size: .84rem; color: var(--green); font-weight: 500;
+    }
+    .primer-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* video placeholder */
+    .video-placeholder {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, #3a0a14 0%, #8b1a28 60%, #DA2F43 100%);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .vid-num {
+      position: absolute; top: 16px; right: 16px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Secular One', sans-serif;
+      font-size: .85rem; color: var(--green);
+    }
+    .vid-badge {
+      position: absolute; top: 16px; left: 16px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .badge-what  { background: rgba(255,255,255,.15); color: white; }
+    .badge-why   { background: rgba(240,163,28,.25); color: var(--amber); }
+    .badge-how   { background: rgba(217,94,56,.25); color: #FFB8A0; }
+    .play-circle {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 2px solid rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      transition: background .2s, transform .2s;
+    }
+    .video-placeholder:hover .play-circle { background: rgba(255,255,255,.28); transform: scale(1.08); }
+    .vid-duration {
+      position: absolute; bottom: 14px; left: 14px;
+      padding: 3px 9px;
+      background: rgba(0,0,0,.45);
+      color: white; border-radius: 6px;
+      font-size: .72rem;
+    }
+
+    /* video body */
+    .video-body { padding: 24px 28px 20px; }
+    .vid-question {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 5px;
+    }
+    .vid-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .vid-desc  { font-size: .88rem; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
+    .vid-takeaways {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+    .takeaway-tag {
+      padding: 5px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .78rem; color: var(--muted);
+    }
+
+    /* theory expander */
+    .theory-toggle {
+      width: 100%;
+      padding: 14px 28px;
+      background: none;
+      border: none; border-top: 1px solid var(--border);
+      font-family: 'Heebo', sans-serif;
+      font-size: .84rem; font-weight: 500;
+      color: var(--green);
+      cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      transition: background .15s;
+      text-align: right;
+    }
+    .theory-toggle:hover { background: var(--green-lt); }
+    .theory-arrow { margin-right: auto; transition: transform .3s; font-size: .8rem; }
+    .video-unit.open .theory-arrow { transform: rotate(180deg); }
+
+    .theory-panel {
+      max-height: 0; overflow: hidden;
+      transition: max-height .45s ease;
+    }
+    .video-unit.open .theory-panel { max-height: 700px; }
+    .theory-inner {
+      padding: 22px 28px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .theory-chunk {
+      padding: 16px 18px;
+      background: var(--bg);
+      border-radius: 12px;
+      border-right: 3px solid var(--green-md);
+      font-size: .86rem; line-height: 1.75;
+      color: var(--text);
+    }
+    .theory-chunk strong { color: var(--green); }
+    .theory-chunk-heading {
+      font-family: 'Secular One', sans-serif;
+      font-size: .82rem; letter-spacing: .04em;
+      color: var(--muted); margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ── PRACTICE SECTION ────────────────────────── */
+    .practice-intro {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .practice-intro h2 { margin-bottom: 8px; }
+
+    .practice-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* topic input */
+    .outline-builder {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .builder-header {
+      padding: 22px 28px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .builder-header h3 { margin-bottom: 6px; }
+    .topic-field {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Heebo', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      background: var(--bg);
+      direction: rtl;
+      margin-top: 10px;
+      transition: border-color .2s;
+    }
+    .topic-field:focus { outline: none; border-color: var(--green); background: white; }
+    .topic-field::placeholder { color: #AAB4AE; }
+
+    /* outline steps */
+    .outline-steps { padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .outline-step {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .outline-step:focus-within { border-color: var(--green); }
+    .step-header-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px 10px;
+    }
+    .step-num-badge {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-family: 'Secular One', sans-serif;
+      font-size: .8rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-label { font-size: .88rem; font-weight: 700; color: var(--text); }
+    .step-hint  { font-size: .78rem; color: var(--muted); padding: 0 16px 6px; }
+    .step-ta {
+      width: 100%;
+      min-height: 72px;
+      border: none;
+      border-top: 1px solid var(--border);
+      padding: 11px 16px;
+      font-family: 'Heebo', sans-serif;
+      font-size: .86rem;
+      color: var(--text);
+      resize: vertical;
+      direction: rtl;
+      background: var(--bg);
+    }
+    .step-ta:focus { outline: none; background: white; }
+    .step-ta::placeholder { color: #AAB4AE; }
+
+    /* solutions panel */
+    .solutions-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .solutions-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--amber-lt);
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    .solutions-header h3 { font-size: 1.05rem; margin-bottom: 0; }
+    .solutions-header p  { font-size: .82rem; margin-bottom: 0; }
+    .solution-cards {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .sol-card {
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .sol-card:hover { border-color: var(--amber); box-shadow: 0 4px 14px rgba(239,163,28,.15); }
+    .sol-card-top {
+      padding: 14px 16px 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sol-name {
+      font-size: .88rem; font-weight: 700;
+      display: flex; align-items: center; gap: 7px;
+      color: var(--text);
+    }
+    .sol-icon { font-size: 1.05rem; }
+    .sol-summary {
+      font-size: .78rem; color: var(--muted); line-height: 1.55;
+      padding: 0 16px 10px;
+    }
+    .sol-body {
+      border-top: 1px solid var(--border);
+      flex: 1;
+    }
+    .sol-body-inner {
+      padding: 12px 14px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sol-row {
+      font-size: .78rem; line-height: 1.6; color: var(--text);
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+    .sol-row strong { color: var(--green); }
+    .sol-row-label {
+      font-size: .67rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+    }
+
+    /* ── REVEAL ANIMATION ────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+
+    /* ── FOOTER CTA ──────────────────────────────── */
+    .footer-cta {
+      background: linear-gradient(135deg, var(--green) 0%, #B0182E 100%);
+      color: white;
+      text-align: center;
+      padding: 64px 24px;
+    }
+    .footer-cta h2 { color: white; margin-bottom: 10px; }
+    .footer-cta p  { color: rgba(255,255,255,.75); margin-bottom: 28px; }
+    .btn-white {
+      display: inline-block;
+      padding: 13px 30px;
+      background: white;
+      color: var(--green);
+      border-radius: 100px;
+      font-family: 'Heebo', sans-serif;
+      font-weight: 700; font-size: .92rem;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-pdf {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      background: rgba(255,255,255,.15);
+      color: white;
+      border: 2px solid rgba(255,255,255,.5);
+      border-radius: 100px;
+      font-family: 'Heebo', sans-serif;
+      font-weight: 700; font-size: .92rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      margin-top: 12px;
+    }
+    .btn-pdf:hover { background: rgba(255,255,255,.25); border-color: white; }
+
+    /* footer checklist */
+    .footer-checklist {
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 560px; margin: 24px auto 0;
+      text-align: right;
+    }
+    .footer-check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      font-size: .88rem; line-height: 1.6; color: white;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .footer-check-item:has(input:checked) {
+      background: rgba(255,255,255,.22);
+      border-color: rgba(255,255,255,.5);
+    }
+    .footer-check-item input[type="checkbox"] {
+      margin-top: 2px; accent-color: white;
+      width: 17px; height: 17px; flex-shrink: 0; cursor: pointer;
+    }
+    .footer-check-item strong { color: rgba(255,255,255,.9); }
+
+    /* ── PRINT / PDF ──────────────────────────────── */
+    @media print {
+      @page { size: A4; margin: 18mm 20mm; }
+
+      /* hide interactive chrome */
+      .progress-bar, .hero, .hero-cta, .journey-preview,
+      .theory-toggle, .btn-pdf, .btn-white, .footer-cta,
+      .video-primer, .video-placeholder, .vid-takeaways,
+      .sec-label, hr.divider { display: none !important; }
+
+      /* reset backgrounds / shadows */
+      body { background: white !important; color: #111 !important; font-size: 10pt; }
+      .section { padding: 16pt 0 !important; }
+      .wrap { max-width: 100% !important; padding: 0 !important; }
+      .intro-box, .outline-builder, .solutions-panel,
+      .video-unit, .bloom-card, .fact-item {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6pt !important;
+        break-inside: avoid;
+      }
+
+      /* force all collapsed panels open */
+      .theory-panel  { max-height: none !important; overflow: visible !important; }
+      .sol-body      { max-height: none !important; overflow: visible !important; }
+
+      /* grid to 2-col for solutions */
+      .solution-cards { grid-template-columns: 1fr 1fr !important; gap: 8pt !important; }
+      .bloom-grid     { grid-template-columns: 1fr 1fr !important; }
+      .intro-box      { grid-template-columns: 1fr 1fr !important; }
+      .lab-steps      { grid-template-columns: 1fr 1fr 1fr !important; }
+
+      /* section titles */
+      h2 { font-size: 14pt !important; margin-bottom: 8pt !important; }
+      h3 { font-size: 11pt !important; }
+
+      /* textareas – show as bordered boxes */
+      .step-ta {
+        background: white !important;
+        border: 1px solid #ccc !important;
+        min-height: 60pt !important;
+        font-size: 10pt !important;
+      }
+
+      /* theory chunks */
+      .theory-inner  { padding: 8pt !important; }
+      .theory-chunk  { background: #f8f8f8 !important; padding: 8pt !important; break-inside: avoid; }
+      .sol-row       { background: #f8f8f8 !important; padding: 6pt !important; }
+      .sol-body-inner{ padding: 8pt !important; }
+
+      /* colors → print-safe */
+      .bloom-card, .fact-item, .info-card, .peer-card { background: #fafafa !important; }
+      .video-body  { padding: 8pt !important; }
+
+      /* print header */
+      .print-header { display: block !important; }
+
+      /* page breaks */
+      #videos  { page-break-before: always; }
+      #practice{ page-break-before: always; }
+    }
+
+    /* ── CHECKLIST FRAMEWORK ─────────────────────── */
+    .checklist-steps { display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px; }
+    .cstep {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .cstep-header {
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cstep-num {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-family: 'Secular One', sans-serif;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cstep-title { font-family: 'Secular One', sans-serif; font-size: 1rem; color: var(--text); }
+    .cstep-subtitle { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+    .cstep-body {
+      border-top: 1px solid var(--border);
+      padding: 22px 24px;
+    }
+    .step-info {
+      background: var(--green-lt);
+      border-right: 3px solid var(--green);
+      border-radius: 4px 12px 12px 4px;
+      padding: 13px 16px;
+      font-size: .86rem; line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .step-info strong { color: var(--green); }
+    .cstep-questions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .cstep-q {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: .85rem; color: var(--text); line-height: 1.6;
+    }
+    .cstep-q-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      margin-top: 7px; flex-shrink: 0;
+    }
+    /* Step 3 table */
+    .solution-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: .83rem; }
+    .solution-table th, .solution-table td {
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      text-align: right; vertical-align: top;
+    }
+    .solution-table th {
+      background: var(--green-lt);
+      color: var(--green);
+      font-weight: 700; font-size: .75rem; letter-spacing: .04em;
+    }
+    .solution-table tr:nth-child(even) td { background: var(--bg); }
+    /* Step 4 flow */
+    .flow-steps { display: flex; flex-direction: column; gap: 10px; }
+    .flow-step {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg); border-radius: 10px;
+    }
+    .flow-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--green); color: white;
+      font-size: .8rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .flow-step-title { font-weight: 700; margin-bottom: 2px; font-size: .88rem; color: var(--text); }
+    .flow-step-desc  { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    /* Step 5 checklist */
+    .check-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg); border-radius: 10px;
+      font-size: .88rem; line-height: 1.6; color: var(--text);
+      cursor: pointer; transition: background .2s;
+    }
+    .check-item.checked { background: var(--green-lt); }
+    .check-item.checked span { color: var(--green); }
+    .check-item input[type="checkbox"] {
+      margin-top: 2px; accent-color: var(--green);
+      width: 16px; height: 16px; flex-shrink: 0; cursor: pointer;
+    }
+    /* flow plan workspace (step 4) */
+    .flow-plan { display: flex; flex-direction: column; gap: 12px; }
+    .flow-plan-row { border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+    .flow-plan-row:focus-within { border-color: var(--green); }
+    .flow-plan-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+    .flow-plan-title { font-size: .86rem; font-weight: 700; color: var(--text); }
+    .flow-plan-row .step-ta { border: none; border-top: 1px solid var(--border); border-radius: 0; }
+
+    .print-header {
+      display: none;
+      text-align: right;
+      border-bottom: 2px solid #DA2F43;
+      padding-bottom: 8pt;
+      margin-bottom: 16pt;
+    }
+    .print-header h1 { font-size: 16pt; color: #DA2F43; margin-bottom: 4pt; }
+    .print-header p  { font-size: 9pt; color: #666; }
+  </style>
+</head>
+<body>
+
+<!-- print-only header -->
+<div class="print-header">
+  <h1>למידה משמעותית – יחידת לימוד</h1>
+  <p>מעבר מהוראה מסורתית ללמידה משמעותית בשטח | מבוסס על מודל 70:20:10</p>
+</div>
+
+<!-- ══════════  PROGRESS BAR  ══════════ -->
+<nav class="progress-bar" id="progressNav">
+  <div class="progress-inner">
+    <div class="step active" onclick="goto('intro')">
+      <div class="step-circle">1</div>
+      <span>מבוא</span>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step" id="step2" onclick="goto('videos')">
+      <div class="step-circle">2</div>
+      <span>סרטונים</span>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step" id="step3" onclick="goto('practice')">
+      <div class="step-circle">3</div>
+      <span>התנסות</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════  HERO  ══════════ -->
+<section class="hero">
+  <div class="hero-tag">📚 יחידת לימוד</div>
+  <h1>למידה משמעותית:<br>לפצח איך לפצח</h1>
+  <p>גלה/י מה עושה למידה לאמיתית, למה המוח שלנו מוחק מרבית מה שלמדנו, ואיך לתכנן חוויות שמשאירות רושם – על עצמך/ך ועל הלומדים שלך.</p>
+  <a href="#intro" class="hero-cta">↓ בואו נתחיל</a>
+
+  <div class="journey-preview">
+    <div class="jp-item"><div class="jp-dot" style="background:var(--green)"></div>מבוא ומסגרת</div>
+    <div class="jp-item"><div class="jp-dot" style="background:var(--amber)"></div>4 מיקרו-סרטונים</div>
+    <div class="jp-item"><div class="jp-dot" style="background:var(--coral)"></div>מעבדת פיצוח אישית</div>
+  </div>
+</section>
+
+<!-- ══════════  INTRO  ══════════ -->
+<section class="section" id="intro">
+  <div class="wrap">
+    <div class="sec-label label-green reveal">📖 על יחידת הלימוד</div>
+
+    <div class="intro-box reveal d1">
+      <div>
+        <h2>מה תלמד כאן?</h2>
+        <p>בשעה הקרובה תעבור חוויה שמדגימה בפועל את מה שאנחנו מלמדים בתיאוריה – למידה שמחברת, לא למידה שמציפה.</p>
+        <div class="intro-highlight">
+          הנחת היסוד שלנו: ללמד פחות זה ללמד יותר. כשמצמצמים לליבה, פונים לקשב – ומה שנכנס פנימה, נשאר.
+        </div>
+      </div>
+
+      <div class="intro-facts">
+        <div class="fact-item">
+          <div class="fact-icon green">🎬</div>
+          <div>
+            <div class="fact-title">4 מיקרו-סרטונים</div>
+            <div class="fact-desc">מה, למה ואיך – כל סרטון עם שכבת תיאוריה שאפשר להעמיק בה</div>
+          </div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-icon amber">✏️</div>
+          <div>
+            <div class="fact-title">מעבדה אישית</div>
+            <div class="fact-desc">בחר נושא שקשה לך ללמד ובנה מתווה ב-3 שלבים בעזרת כלים מוצעים</div>
+          </div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-icon coral">🧠</div>
+          <div>
+            <div class="fact-title">מודל 70:20:10</div>
+            <div class="fact-desc">תבין איפה מגיע הידע האמיתי – ואיך לתכנן בשבילו</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════  VIDEOS  ══════════ -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="sec-label label-amber reveal">🎬 שלב 1 מתוך 3 – מה, למה ואיך</div>
+    <h2 class="reveal d1" style="margin-bottom: 8px;">שלושה סרטונים קצרים</h2>
+    <p class="reveal d2" style="margin-bottom: 36px;">לכל סרטון תוכל להרחיב את הידע ולקרוא את התיאוריה הרלוונטית מאחוריו</p>
+
+    <div class="videos-stack">
+
+      <!-- VIDEO 1 -->
+      <div class="video-unit reveal d1" id="vu0">
+        <div class="video-primer">
+          <div class="primer-icon">💡</div>
+          לפני שצופים – שאלה לחשוב עליה: מתי בפעם האחרונה למדת משהו שהשתמשת בו יומיים אחר כך?
+        </div>
+        <div class="video-placeholder">
+          <div class="vid-num">1</div>
+          <div class="vid-badge badge-what">מה?</div>
+          <div class="play-circle">▶</div>
+          <div class="vid-duration">~2 דקות</div>
+        </div>
+        <div class="video-body">
+          <div class="vid-question">סרטון 1 — מה?</div>
+          <div class="vid-title">מהי למידה משמעותית?</div>
+          <div class="vid-desc">הגדרת המושג וחיבור לידע קודם – מה ההבדל בין ללמוד בעל-פה לבין להבין באמת?</div>
+          <div class="vid-takeaways">
+            <span class="takeaway-tag">למידה מכנית vs. משמעותית</span>
+            <span class="takeaway-tag">חיבור לידע קודם</span>
+            <span class="takeaway-tag">מבנה ידע קיים</span>
+          </div>
+        </div>
+        <button class="theory-toggle" onclick="toggleTheory('vu0')">
+          📖 הרחב – תיאוריה מאחורי הסרטון
+          <span class="theory-arrow">▾</span>
+        </button>
+        <div class="theory-panel">
+          <div class="theory-inner">
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 1 — המהפכה הקוגניטיבית</div>
+              <strong>למידה משמעותית</strong> אינה מושג פדגוגי יבש, אלא מצב ביולוגי ותפיסתי. בניגוד ללמידה מכנית המבוססת על שינון ושיחזור, למידה משמעותית מתרחשת כאשר מידע חדש מתחבר באופן <strong>לא שרירותי</strong> למבנה הידע הקיים של הלומד.
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">הנחת היסוד</div>
+              בעולם המודרני, הבעיה אינה מחסור במידע – אלא עודף ממנו. כל פרט מיותר ביחידת הלימוד פועל כ<strong>"רעש"</strong> המפריע לסיגנל. כשמצמצמים לליבה המזוקקת ביותר, מפנים למוח של הלומד את המשאב היקר ביותר שלו: <strong>קשב</strong>.<br><br>
+              צמצום תוכן → העמקה → חיבור → <strong>משמעות</strong>.
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 2 — הלומד במרכז</div>
+              המטרה הסופית של כל תהליך למידה היא להפוך את המורה ל<strong>מיותר</strong>. למידה משמעותית אמיתית מתרחשת כשהלומד עובר מ"צרכן תוכן" ל<strong>"חוקר עצמאי"</strong>. במקום להרצות – אנחנו מציבים <strong>פיגומים (Scaffolding)</strong>: מספיק תמיכה לא לטבוע, מספיק מרחב לשחות לבד.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-unit reveal d2" id="vu1">
+        <div class="video-primer">
+          <div class="primer-icon">🔬</div>
+          לפני שצופים – תחשב/י: למה את/ה זוכר/ת שירים מהילדות אבל שוכח/ת מה קראת בספר לפני שבועיים?
+        </div>
+        <div class="video-placeholder" style="background:linear-gradient(135deg,#2a2810,#6b6020,#a08020)">
+          <div class="vid-num">2</div>
+          <div class="vid-badge badge-why">למה?</div>
+          <div class="play-circle">▶</div>
+          <div class="vid-duration">~2 דקות</div>
+        </div>
+        <div class="video-body">
+          <div class="vid-question">סרטון 2 — למה?</div>
+          <div class="vid-title">למה המוח מוחק מידע לא רלוונטי?</div>
+          <div class="vid-desc">עקרון ה"רעש מול סיגנל" ומדוע הקשר וזרימת העבודה הם המפתח לשמירת ידע לטווח ארוך.</div>
+          <div class="vid-takeaways">
+            <span class="takeaway-tag">רעש vs. סיגנל</span>
+            <span class="takeaway-tag">למידה בהקשר</span>
+            <span class="takeaway-tag">זרימת עבודה</span>
+          </div>
+        </div>
+        <button class="theory-toggle" onclick="toggleTheory('vu1')">
+          📖 הרחב – תיאוריה מאחורי הסרטון
+          <span class="theory-arrow">▾</span>
+        </button>
+        <div class="theory-panel">
+          <div class="theory-inner">
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 3 — למידה מהתנסות</div>
+              לפי מודל הלמידה מהתנסות, ידע אינו דבר ש<strong>"מועבר"</strong> מאדם לאדם – אלא דבר שנוצר דרך טרנספורמציה של חוויה.<br><br>
+              <strong>מעגל הלמידה האורגני:</strong><br>
+              1. <strong>התנסות אקטיבית</strong> – הלומד נזרק למים ומנסה לפתור בעיה<br>
+              2. <strong>רפלקציה</strong> – ללא עצירה ל"מה קרה כאן?", החוויה נעלמת<br>
+              3. <strong>המשגה</strong> – רק אחרי חוויה ומחשבה מגיעה התיאוריה; היא כבר הסבר למציאות שנפגשה
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 4 — למידה בזרימת העבודה</div>
+              למידה אורגנית אינה מתרחשת בכיתה מבודדת – אלא ב<strong>נקודת הצורך</strong>.<br><br>
+              • <strong>Micro-Learning</strong> – פירוק הידע ליחידות שניתן לצרוך ב-2 דקות<br>
+              • <strong>הקשר (Context)</strong> – מידע שיישמיו תוך שעה = ערך מזנק. "למקרה שצריך" = זבל דיגיטלי<br>
+              • <strong>עצמאות דרך נגישות</strong> – כשמידע זמין ופשוט, הלומד פותר לבד ומתקדם
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-unit reveal d3" id="vu2">
+        <div class="video-primer">
+          <div class="primer-icon">🗺️</div>
+          לפני שצופים – מתי בחייך המקצועיים למדת הכי הרבה? בקורס רשמי, מעמית, או תוך כדי לעשות?
+        </div>
+        <div class="video-placeholder" style="background:linear-gradient(135deg,#2a1008,#6b2810,#a04020)">
+          <div class="vid-num">3</div>
+          <div class="vid-badge badge-how">איך?</div>
+          <div class="play-circle">▶</div>
+          <div class="vid-duration">~2 דקות</div>
+        </div>
+        <div class="video-body">
+          <div class="vid-question">סרטון 3 — איך?</div>
+          <div class="vid-title">הפתרונות: משחוק, עמיתים וידע בזרימה</div>
+          <div class="vid-desc">מודל 70:20:10 בפרקטיקה – הכלים לבנות חוויות למידה שמייצרות עצמאות ולא תלות.</div>
+          <div class="vid-takeaways">
+            <span class="takeaway-tag">70:20:10</span>
+            <span class="takeaway-tag">משחוק ולומדות</span>
+            <span class="takeaway-tag">למידת עמיתים</span>
+          </div>
+        </div>
+        <button class="theory-toggle" onclick="toggleTheory('vu2')">
+          📖 הרחב – תיאוריה מאחורי הסרטון
+          <span class="theory-arrow">▾</span>
+        </button>
+        <div class="theory-panel">
+          <div class="theory-inner">
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 5 — מודל 70:20:10</div>
+              <strong>70% – התנסות:</strong> רוב הידע המשמעותי נרכש תוך כדי ביצוע, פתרון בעיות והתמודדות עם אתגרים. הלומד הוא בעלים של הניסוי והטעייה שלו.<br><br>
+              <strong>20% – חברתי:</strong> למידה דרך אחרים – משוב, חניכה, צפייה בעמיתים, שיחות מסדרון. המשמעות נוצרת כשמעבדים יחד עם מישהו שמבין את ההקשר.<br><br>
+              <strong>10% – פורמלי:</strong> קורסים וסדנאות. תפקידם לתת <strong>פיגומים</strong> כדי שהלומד יצליח ב-90% הנותרים – לא ללמד הכל.
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 6 — 5 כלים פרקטיים</div>
+              <strong>1. משחוק</strong> – מרחב בטוח לכישלון; הלומד חייב להבין את החוקים (=התוכן) כדי לנצח.<br>
+              <strong>2. לומדות ממוקדות</strong> – 5 דקות של פיצוח בעיה ספציפית, לא 50 שקפים.<br>
+              <strong>3. אתרי ידע</strong> – הלומד מחפש את הרלוונטי ברגע האמת, לא מחכה לקובץ PDF.<br>
+              <strong>4. מיקרו-סרטונים</strong> – 90 שניות של "איך עושים X". עוצר, מנסה, חוזר.<br>
+              <strong>5. למידת עמיתים</strong> – קהילות, מפגשי חום-לבן, שיתוף כישלונות והצלחות.
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 7 — אמנות הצמצום</div>
+              <strong>מבחן "אז מה?"</strong> – כל שקף/פסקה שלא עוזרת לביצוע – נמחקת.<br>
+              <strong>מטאפורה</strong> – דימוי חזק אחד חוסך עמודי הסבר ומייצר חיבור מיידי.<br>
+              <strong>הפשטה ללא רדוקציה</strong> – להנגיש מורכבות, לא להסתיר אותה.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO 4 -->
+      <div class="video-unit reveal" id="vu3">
+        <div class="video-primer">
+          <div class="primer-icon">🛠️</div>
+          לפני שצופים – חשב/י על נושא אחד שאת/ה צריכ/ה ללמד. מה הצעד הראשון שיעשה אותו קל יותר לבצע?
+        </div>
+        <div class="video-placeholder" style="background:linear-gradient(135deg,#0e1a2a,#1a3a60,#2a5a90)">
+          <div class="vid-num">4</div>
+          <div class="vid-badge badge-how">איך?</div>
+          <div class="play-circle">▶</div>
+          <div class="vid-duration">~2 דקות</div>
+        </div>
+        <div class="video-body">
+          <div class="vid-question">סרטון 4 — איך? (המשך)</div>
+          <div class="vid-title">לבנות יחידת לימוד שמשאירה רושם</div>
+          <div class="vid-desc">5 הצעדים לבניית יחידה שמתחילה בהוק, עוברת דרך התנסות ומסתיימת ביישום בשטח – לא בכיתה.</div>
+          <div class="vid-takeaways">
+            <span class="takeaway-tag">הוק ← התנסות ← ידע מזוקק</span>
+            <span class="takeaway-tag">רפלקציה</span>
+            <span class="takeaway-tag">70% בשטח</span>
+          </div>
+        </div>
+        <button class="theory-toggle" onclick="toggleTheory('vu3')">
+          📖 הרחב – תיאוריה מאחורי הסרטון
+          <span class="theory-arrow">▾</span>
+        </button>
+        <div class="theory-panel">
+          <div class="theory-inner">
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 8 — בניית יחידת הלימוד צעד אחר צעד</div>
+              <strong>א. הגירוי (Hook)</strong> – סרטון קצר או שאלה מטלטלת שמעוררת סקרנות.<br>
+              <strong>ב. ההתנסות</strong> – משימה קטנה (משחק או תרגיל) שגורמת ללומד להבין ש"הוא לא יודע מה שהוא לא יודע".<br>
+              <strong>ג. המידע המזוקק</strong> – לומדה קצרה או דף מידע עם ה-10% שחובה לדעת.<br>
+              <strong>ד. הרפלקציה</strong> – דיון עם עמית או כתיבת תובנה אישית.<br>
+              <strong>ה. יישום בשטח (ה-70%)</strong> – משימה בעולם האמיתי עם ליווי קל.
+            </div>
+            <div class="theory-chunk">
+              <div class="theory-chunk-heading">פרק 9 — מדידת אימפקט</div>
+              בלמידה מסורתית מודדים "ציון במבחן". בלמידה משמעותית המדד הוא <strong>שינוי בהתנהגות</strong>.<br><br>
+              • <strong>מבחן ביצוע</strong> – "בנה תוכנית עבודה לצוות שלך המבוססת על 70:20:10"<br>
+              • <strong>יומן למידה</strong> – הלומד מסביר איך הידע פתר לו בעיה בפועל<br>
+              • <strong>מדדי שטח</strong> – זמן ביצוע התקצר? כמות טעויות ירדה?<br>
+              • <strong>מבחן "פחות זה יותר"</strong> – האם הלומד הצליח עם מינימום הסברים?
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /videos-stack -->
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════  PRACTICE  ══════════ -->
+<section class="section" id="practice">
+  <div class="wrap">
+    <div class="sec-label label-coral reveal">✏️ שלב 2 – ההתנסות שלך</div>
+    <h2 class="reveal d1" style="margin-bottom: 8px;">הצ'ק-ליסט המבצעי של מפתח/ת הלמידה</h2>
+    <p class="reveal d2" style="margin-bottom: 36px;">5 שלבים סדרתיים – מרגע קבלת נושא ועד יחידת לימוד ביד, עם פוקוס על יעילות, צמצום ועצמאות.</p>
+
+    <div class="checklist-steps reveal d3">
+
+      <!-- Step 1 -->
+      <div class="cstep">
+        <div class="cstep-header">
+          <div class="cstep-num">1</div>
+          <div>
+            <div class="cstep-title">הגדרת קהל היעד (The Persona)</div>
+            <div class="cstep-subtitle">לפני הכל – מי עומד/ת מולנו? למידה משמעותית לא יכולה לקרות בוואקום.</div>
+          </div>
+        </div>
+        <div class="cstep-body">
+          <div class="cstep-questions">
+            <div class="cstep-q"><div class="cstep-q-dot"></div><div><strong>רמת מיומנות:</strong> מה הם כבר יודעים? אל תלמד/י אותם את מה שהם כבר מכירים.</div></div>
+            <div class="cstep-q"><div class="cstep-q-dot"></div><div><strong>הקשר עבודה:</strong> איפה הם פוגשים את הנושא ביום-יום?</div></div>
+            <div class="cstep-q"><div class="cstep-q-dot"></div><div><strong>חסמים:</strong> מה מונע מהם להצליח כרגע? (חוסר זמן, פחד מכישלון, חוסר עניין)</div></div>
+          </div>
+          <textarea class="step-ta" style="border-radius:10px;border:1.5px solid var(--border);" placeholder="תאר/י כאן את קהל היעד שלך..."></textarea>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="cstep">
+        <div class="cstep-header">
+          <div class="cstep-num">2</div>
+          <div>
+            <div class="cstep-title">הגדרת מטרות לפי בלום (Learning Objectives)</div>
+            <div class="cstep-subtitle">מה הלומד/ת יעשה/תעשה בסוף – לא מה שהם יכירו.</div>
+          </div>
+        </div>
+        <div class="cstep-body">
+          <div class="step-info">
+            <strong>דגש:</strong> המטרות חייבות להיות מכוונות ל<strong>לומד/ת עצמאי/ת</strong>. לא "יכיר/תכיר", אלא "יפתור/תפתור, יבנה/תבנה, ינתח/תנתח".<br><br>
+            <strong>עיקרון הזיקוק:</strong> אם המטרה לא קריטית לביצוע בשטח – היא נמחקת. <strong>ללמד פחות זה ללמד יותר.</strong>
+          </div>
+          <textarea class="step-ta" style="border-radius:10px;border:1.5px solid var(--border);" placeholder="כתב/י 2-3 מטרות שמתחילות ב: יפתור/תפתור, יבנה/תבנה, ינתח/תנתח..."></textarea>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="cstep">
+        <div class="cstep-header">
+          <div class="cstep-num">3</div>
+          <div>
+            <div class="cstep-title">ה"פיצוח" – בחירת הפתרונות</div>
+            <div class="cstep-subtitle">בחר/י איך להגיש את הלמידה. להלן מיפוי מומלץ לפי שלבי השיעור.</div>
+          </div>
+        </div>
+        <div class="cstep-body">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:16px;">עיין/י בכלים, בחר/י את המתאים לנושא שלך, ורשום/י למטה מה בחרת ולאיזה שלב.</p>
+          <div class="solution-cards" id="solCards" style="padding:0;margin-bottom:20px;"></div>
+          <div class="sol-row-label" style="margin-bottom:6px;">הכלים שבחרתי ומה אעשה איתם:</div>
+          <textarea class="step-ta" style="border-radius:10px;border:1.5px solid var(--border);" placeholder="לדוגמה: משחוק לפתיחה, מפת חשיבה לעיבוד, קירות מדברים לשיתוף..."></textarea>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="cstep">
+        <div class="cstep-header">
+          <div class="cstep-num">4</div>
+          <div>
+            <div class="cstep-title">מבנה יחידת הלימוד (הזרימה)</div>
+            <div class="cstep-subtitle">5 שלבים שיוצרים חוויה שלמה – מה"הוק" עד לתוצר בשטח.</div>
+          </div>
+        </div>
+        <div class="cstep-body">
+          <div class="outline-steps" style="padding:0;">
+            <div class="outline-step">
+              <div class="step-header-row">
+                <div class="step-num-badge">1</div>
+                <div class="step-label">מה יהיה ה"הוק"?</div>
+              </div>
+              <div class="step-hint">איזה גירוי יגרום ללומד/ת לרצות ללמוד? בעיה? שאלה? אתגר שיוצר תסכול?</div>
+              <textarea class="step-ta" placeholder="כתב/י כאן את הרעיון שלך..."></textarea>
+            </div>
+            <div class="outline-step">
+              <div class="step-header-row">
+                <div class="step-num-badge">2</div>
+                <div class="step-label">מה 10% המידע המזוקק?</div>
+              </div>
+              <div class="step-hint">מה ה"חובה לדעת"? כוון/י ל-3 נקודות מפתח בלבד. מה אפשר לוותר עליו?</div>
+              <textarea class="step-ta" placeholder="3-5 נקודות מפתח בלבד..."></textarea>
+            </div>
+            <div class="outline-step">
+              <div class="step-header-row">
+                <div class="step-num-badge">3</div>
+                <div class="step-label">איך הלומד/ת יפעל/תפעל בשטח? (ה-70%)</div>
+              </div>
+              <div class="step-hint">מה המשימה הראשונה שהלומד/ת יבצע/תבצע לבד? איך זה מייצר עצמאות ולא תלות?</div>
+              <textarea class="step-ta" placeholder="תאר/י את ה-70% שתכנן/ת..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /checklist-steps -->
+
+  </div>
+</section>
+
+<!-- ══════════  FOOTER CTA  ══════════ -->
+<div class="footer-cta">
+  <div class="wrap">
+    <h2>סיימת? קודם בדוק/י את עצמך</h2>
+    <p>4 שאלות שמוודאות שבנית יחידה שמייצרת עצמאות – לא תלות.</p>
+    <div class="footer-checklist">
+      <label class="footer-check-item">
+        <input type="checkbox" onchange="updateFooterChecks()">
+        <span>האם קהל היעד יבין "מה יוצא לי מזה"?</span>
+      </label>
+      <label class="footer-check-item">
+        <input type="checkbox" onchange="updateFooterChecks()">
+        <span>האם קיצצתי 30% מהתוכן התיאורטי?</span>
+      </label>
+      <label class="footer-check-item">
+        <input type="checkbox" onchange="updateFooterChecks()">
+        <span>האם יש שלב שהלומד/ת פועל/ת בו לבד ללא עזרת המדריך/ה?</span>
+      </label>
+      <label class="footer-check-item">
+        <input type="checkbox" onchange="updateFooterChecks()">
+        <span>האם התוצר הסופי נגיש וקיים במרחב?</span>
+      </label>
+    </div>
+    <div id="pdfCta" style="margin-top:28px;opacity:.45;pointer-events:none;transition:opacity .4s;">
+      <button class="btn-pdf" onclick="exportPDF()">📄 שמור כ-PDF ושתף/י</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── THEORY TOGGLES ────────────────── */
+function toggleTheory(id){
+  const unit = document.getElementById(id);
+  unit.classList.toggle('open');
+}
+
+/* ── FOOTER CHECKLIST ───────────────── */
+function updateFooterChecks(){
+  const all = document.querySelectorAll('.footer-check-item input[type="checkbox"]');
+  const checked = [...all].filter(c => c.checked).length;
+  const pdfCta = document.getElementById('pdfCta');
+  if(checked === all.length){
+    pdfCta.style.opacity = '1';
+    pdfCta.style.pointerEvents = 'auto';
+  } else {
+    pdfCta.style.opacity = (0.3 + checked * 0.17).toFixed(2);
+    pdfCta.style.pointerEvents = 'none';
+  }
+}
+
+/* ── PDF EXPORT ─────────────────────── */
+function exportPDF(){
+  // open all collapsed panels so they print fully
+  document.querySelectorAll('.video-unit').forEach(u => u.classList.add('open'));
+  document.querySelectorAll('.sol-card').forEach(c => c.classList.add('open'));
+
+  // brief delay to let CSS transitions settle, then print
+  setTimeout(() => {
+    window.print();
+    // restore state after print dialog closes
+    setTimeout(() => {
+      document.querySelectorAll('.video-unit').forEach(u => u.classList.remove('open'));
+    }, 1000);
+  }, 300);
+}
+
+/* ── SOLUTIONS DATA (פרק 6 – content.txt) ── */
+const solutions = [
+  {
+    icon: '🎮',
+    name: 'משחוק (Gamification)',
+    summary: 'הכלי האורגני ביותר ללמידה משמעותית.',
+    how: 'במקום להסביר על תהליך – נותנים ללומד לשחק <strong>סימולציה</strong> שבה הוא צריך לקבל החלטות.',
+    value: 'המשחק מחייב <strong>מעורבות פעילה</strong>. הלומד לא פסיבי; הוא חייב להבין את החוקים (=התוכן) כדי לנצח.',
+    tip: 'מרחב בטוח לכישלון – כישלון במשחק לא מכאיב, ולכן הלומד מוכן לנסות שוב.'
+  },
+  {
+    icon: '📱',
+    name: 'לומדות ממוקדות ביצוע',
+    summary: 'לא "מצגת עם קריינות" – כלי אינטראקטיבי.',
+    how: 'לומדה טובה מכילה <strong>5 דקות של פיצוח בעיה ספציפית</strong> – לא 50 שקפים. בנויה כ"עזר ביצוע" (Performance Support).',
+    value: '<strong>עצמאות:</strong> הלומד ניגש אליה רק כשהוא צריך תשובה, לא כאירוע חד-פעמי.',
+    tip: '"ללמד פחות זה יותר" – כל שקף מיותר מפריע לסיגנל.'
+  },
+  {
+    icon: '🔍',
+    name: 'אתר ידע / Learning Hub',
+    summary: 'הדרך להעביר אחריות ללומד.',
+    how: 'במקום לשלוח קובץ PDF במייל – בונים <strong>מרכז ידע</strong> שבו הלומד מחפש (Search) את הרלוונטי לו ברגע האמת.',
+    value: 'זהו הבסיס ל<strong>למידה בזרימת העבודה</strong> – הלומד לא מחכה לאישור, הוא פותר ומתקדם.',
+    tip: 'ויקי פשוטה עדיפה על מסמך Word מושלם שאיש אינו פותח.'
+  },
+  {
+    icon: '🎬',
+    name: 'מיקרו-סרטון (Micro-video)',
+    summary: 'כלי עוצמתי להדגמה – בתנאי שקצר וממוקד.',
+    how: 'סרטון של <strong>90 שניות</strong> שמראה "איך עושים X" – יעיל פי כמה מהרצאה של שעה.',
+    value: 'מאפשר ללומד <strong>לצפות → לעצור → לנסות בשטח → לחזור לסרטון</strong> במידת הצורך.',
+    tip: 'כל סרטון = שאלה אחת. אל תנסה ללמד שני דברים בסרטון אחד.'
+  },
+  {
+    icon: '👥',
+    name: 'למידת עמיתים (Peer Learning)',
+    summary: 'המנוע של ה-20% במודל 70:20:10.',
+    how: 'קבוצות WhatsApp מקצועיות, קהילות ב-Teams, מפגשי <strong>"חום-לבן"</strong> שבהם עמיתים משתפים כישלונות והצלחות.',
+    value: 'הלמידה הופכת <strong>אורגנית</strong> כשהיא עוברת דרך השפה המשותפת של האנשים בשטח.',
+    tip: 'שאלה אחת בקבוצה שווה לפעמים יותר מחצי יום הכשרה.'
+  },
+  {
+    icon: '🖼️',
+    name: 'קירות מדברים (Learning Walls)',
+    summary: 'ידע שנמצא בסביבה – לא בתיקיה שאיש אינו פותח.',
+    how: 'תליית אינפוגרפיקות, מפות מושגים ופוסטרים <strong>במרחב העבודה</strong> כך שהלומד נחשף לתוכן תוך כדי שגרת יומו.',
+    value: 'חשיפה חוזרת ונשנית <strong>ללא מאמץ מודע</strong> – הידע "נכנס" בצורה אורגנית ומחזק את מה שנלמד פורמלית.',
+    tip: 'מפה אחת טובה על הקיר שווה 10 שקפים ב-PowerPoint. עצבו בפשטות ובצבע.'
+  },
+  {
+    icon: '📋',
+    name: 'עזר ביצוע (Job Aid)',
+    summary: 'תחליף לזיכרון – לא ל"ידע".',
+    how: 'כרטיס כיס, צ\'ק-ליסט או QR לסרטון קצר שהעובד/ת יכול/ה לגשת אליהם <strong>ברגע הביצוע עצמו</strong> – ולא לחכות לקורס הבא.',
+    value: 'הלומד/ת <strong>לא חייב/ת לזכור הכל</strong> – צריך/ה לדעת היכן למצוא. זה מוריד עומס קוגניטיבי ומעלה ביצועים.',
+    tip: 'כלל האצבע: אם משימה מתבצעת פחות מ-3 פעמים בשבוע – בנה/י Job Aid, אל תלמד/י בעל-פה.'
+  },
+  {
+    icon: '🌡️',
+    name: 'מפת חום (Heat Map)',
+    summary: 'זיהוי פערי ידע בדיוק כירורגי – מלמדים רק את מי שצריך, רק את מה שחסר.',
+    how: '<strong>טבלת מיפוי כשירות</strong>: שמות עובדים מחד, מיומנויות ליבה מאידך. <strong>ירוק = מומחה, אדום = צריך לימוד</strong>. גם משמשת לזיהוי מחלקות עם "חורים" בידע שמעכבים ביצועים.',
+    value: '<strong>מיקוד ב-Need to Know:</strong> במקום קורס גנרי לכולם – מלמדים רק את מי שב"אדום" ורק את מה שהוא/היא באמת צריך/ה. יישום מושלם של "ללמד פחות זה ללמד יותר".',
+    tip: 'הלומד/ת שרואה/ת את מפת החום שלו/ה מבין/ה בדיוק מה הפער – ומתמלא/ת מוטיבציה פנימית לשנות.'
+  }
+];
+
+function renderSolutions(){
+  document.getElementById('solCards').innerHTML = solutions.map((s,i)=>`
+    <div class="sol-card">
+      <div class="sol-card-top">
+        <div class="sol-name"><span class="sol-icon">${s.icon}</span>${s.name}</div>
+      </div>
+      <div class="sol-summary">${s.summary}</div>
+      <div class="sol-body">
+        <div class="sol-body-inner">
+          <div class="sol-row">
+            <div class="sol-row-label">איך זה עובד?</div>
+            ${s.how}
+          </div>
+          <div class="sol-row">
+            <div class="sol-row-label">הערך ללומד</div>
+            ${s.value}
+          </div>
+          <div class="sol-row" style="border-right: 3px solid var(--amber); background: var(--amber-lt);">
+            <div class="sol-row-label" style="color: #A0700A;">טיפ מהשטח</div>
+            ${s.tip}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── SCROLL REVEAL ─────────────────── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── PROGRESS NAV ──────────────────── */
+const anchors = ['intro','videos','practice'];
+function updateProgress(){
+  let cur = 0;
+  anchors.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 90) cur = i;
+  });
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.toggle('active', i===cur);
+    s.classList.toggle('done', i<cur);
+  });
+  document.querySelectorAll('.step-line').forEach((l,i)=>{
+    l.classList.toggle('done', i<cur);
+  });
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+
+function goto(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+/* ── INIT ──────────────────────────── */
+renderSolutions();
+</script>
+</body>
+</html>
